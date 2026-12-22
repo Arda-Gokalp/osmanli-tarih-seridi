@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ertuğrul Gazi'den Atatürk'e Tarih Şeridi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="ust-baslik">
+    <h1>Ertuğrul Gazi'den Atatürk'e</h1>
+    <p>Osmanlı Padişahları ve Cumhuriyet'e Giden Yol — İnteraktif Zaman Çizelgesi</p>
+
+    <div class="kontrol-paneli">
+      <input type="text" id="aramaKutusu" placeholder="İsim, tarih veya olay ara... (ör: Fatih, 1453, matbaa)">
+      <div class="filtre-butonlari">
+        <button class="filtre-btn aktif" data-donem="hepsi">Tümü</button>
+        <button class="filtre-btn" data-donem="kurulus">Kuruluş</button>
+        <button class="filtre-btn" data-donem="yukselme">Yükselme</button>
+        <button class="filtre-btn" data-donem="duraklama">Duraklama</button>
+        <button class="filtre-btn" data-donem="gerileme">Gerileme</button>
+        <button class="filtre-btn" data-donem="dagilma">Dağılma</button>
+        <button class="filtre-btn" data-donem="cumhuriyet">Cumhuriyet</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="zamanCizelgesi" class="timeline"></div>
+    <p id="sonucYok" class="sonuc-yok" style="display: none;">Aradığınız kritere uygun kayıt bulunamadı.</p>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p>© 2026 Ertuğrul Gazi'den Atatürk'e Tarih Şeridi | Tüm Bilgiler Derlenerek Hazırlanmıştır</p>
+  </footer>
+
+  <div class="sabit-butonlar">
+    <a href="https://www.instagram.com/gklp.arda" target="_blank" class="instagram-buton" title="Instagram Profilim">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+
+    <button id="iletisimAcBtn" class="iletisim-buton" title="İletişim">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <div id="iletisimModal" class="modal">
+    <div class="modal-icerik">
+      <span id="modalKapatBtn" class="modal-kapat">&times;</span>
+      <h2>İletişim</h2>
+      <p class="modal-aciklama">Soru, görüş veya önerilerinizi aşağıdaki formdan iletebilirsiniz.</p>
+      
+      <form id="iletisimFormu" name="iletisim" method="POST" data-netlify="true">
+        <label for="adSoyad">Ad Soyad</label>
+        <input type="text" id="adSoyad" name="adSoyad" placeholder="Adınız ve soyadınız" required>
+
+        <label for="eposta">E-posta</label>
+        <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com" required>
+
+        <label for="mesaj">Mesajınız</label>
+        <textarea id="mesaj" name="mesaj" rows="4" placeholder="Mesajınızı buraya yazın..." required></textarea>
+
+        <button type="submit" class="gonder-btn">Gönder</button>
+      </form>
+      <p id="formDurum" class="form-durum"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
